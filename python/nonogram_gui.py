@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import messagebox
 from nonogram_logic import Nonogram
 
-# (méret, cella méret, fejléc méret, betűméret)
 LEVELS = {
     "Könnyű (5x5)": (5, 50, 100, 12),
     "Közepes (10x10)": (10, 35, 120, 9),
@@ -50,6 +49,7 @@ class NonogramGUI:
         dim = self.header_size + self.size * self.cell_size
         self.canvas.config(width=dim, height=dim)
         self.new_game()
+        self.root.geometry("")
 
     def draw_grid(self):
         self.canvas.delete("all")
