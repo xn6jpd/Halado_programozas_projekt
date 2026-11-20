@@ -2,8 +2,8 @@ import random
 import itertools
 
 class Lampa:
-    def __init__(self):
-        self.size = 5
+    def __init__(self, size=5):
+        self.size = size
         self.board = [[0] * self.size for _ in range(self.size)]
 
     def toggle(self, r, c, board=None):
@@ -13,9 +13,9 @@ class Lampa:
             if 0 <= nr < self.size and 0 <= nc < self.size:
                 b[nr][nc] ^= 1
 
-    def generate_puzzle(self):
+    def generate_puzzle(self, clicks=10):
         self.board = [[0] * self.size for _ in range(self.size)]
-        for _ in range(10):
+        for _ in range(clicks):
             self.toggle(random.randrange(self.size), random.randrange(self.size))
 
     def is_solved(self):
