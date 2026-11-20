@@ -18,9 +18,18 @@ class KakuroGUI:
     def validate_input(self, P):
         return P == "" or (len(P) == 1 and P.isdigit() and P != "0")
 
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            "Írj számokat (1-9) a fehér mezőkbe!\n\n"
+            "1. A számok összege egyezzen meg a sor/oszlop elején lévő számmal.\n"
+            "2. Egy soron vagy oszlopon belül nem ismétlődhetnek a számok!")
+
     def create_widgets(self):
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
         grid = tk.Frame(self.root, bg="#2c3e50", bd=2)
-        grid.pack(pady=10, padx=20)
+        grid.pack(pady=(45, 10), padx=20)
 
         for r in range(self.game.size):
             for c in range(self.game.size):
