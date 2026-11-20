@@ -13,10 +13,19 @@ class NQueensGUI:
         self.create_widgets()
         self.new_game()
 
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            f"Helyezz el {self.size} királynőt úgy, hogy egyik se üsse a másikat!\n\n"
+            "- Nem lehet két királynő egy sorban, oszlopban vagy átlóban.\n"
+            "- A kék királynők fixek, az üres mezőkre kattintva tehetsz le újakat.")
+
     def create_widgets(self):
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
         dim = self.size * self.cell_size
         self.canvas = tk.Canvas(self.root, width=dim, height=dim, bg="white", highlightthickness=1, highlightbackground="black")
-        self.canvas.pack(pady=10, padx=10)
+        self.canvas.pack(pady=(45, 10), padx=10)
         self.canvas.bind("<Button-1>", self.on_click)
 
         btns = tk.Frame(self.root)
