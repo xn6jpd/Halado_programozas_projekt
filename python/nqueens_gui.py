@@ -2,30 +2,29 @@ import tkinter as tk
 from tkinter import messagebox
 from nqueens_logic import NQueens
 
+# (méret, cella méret, fix királynők száma)
+LEVELS = {
+    "Könnyű (6x6)": (6, 70, 2),
+    "Közepes (8x8)": (8, 60, 3),
+    "Nehéz (10x10)": (10, 50, 4),
+}
+
 class NQueensGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("N-Királynő")
-        self.game = NQueens()
-        self.size = self.game.size
-        self.cell_size = 60
+        self.level_var = tk.StringVar(value="Közepes (8x8)")
 
-        self.create_widgets()
-        self.new_game()
-
-    def show_help(self):
-        messagebox.showinfo("Játékszabályok",
-            f"Helyezz el {self.size} királynőt úgy, hogy egyik se üsse a másikat!\n\n"
-            "- Nem lehet két királynő egy sorban, oszlopban vagy átlóban.\n"
-            "- A kék királynők fixek, az üres mezőkre kattintva tehetsz le újakat.")
-
-    def create_widgets(self):
         tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
                   bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
 
-        dim = self.size * self.cell_size
-        self.canvas = tk.Canvas(self.root, width=dim, height=dim, bg="white", highlightthickness=1, highlightbackground="black")
-        self.canvas.pack(pady=(45, 10), padx=10)
+        top = tk.Frame(self.root)
+        top.pack(pady=(10, 0))
+        tk.Label(top, text="Nehézség:", font=("Arial", 12)).pack(side=tk.LEFT)
+        tk.OptionMenu(top, self.level_var, *LEVELS, command=self.change_level).pack(side=tk.LEFT, padx=5)
+
+        self.canvas = tk.Canvas(self.root, bg="white", highlightthickness=1, highlightbackground="black")
+        self.canvas.pack(pady=10, padx=10)
         self.canvas.bind("<Button-1>", self.on_click)
 
         btns = tk.Frame(self.root)
@@ -34,8 +33,24 @@ class NQueensGUI:
         tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=12, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
         tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
 
+        self.change_level(self.level_var.get())
+
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            f"Helyezz el {self.size} királynőt úgy, hogy egyik se üsse a másikat!\n\n"
+            "- Nem lehet két királynő egy sorban, oszlopban vagy átlóban.\n"
+            "- A kék királynők fixek, az üres mezőkre kattintva tehetsz le újakat.")
+
+    def change_level(self, level):
+        self.size, self.cell_size, self.num_fixed = LEVELS[level]
+        self.game = NQueens(self.size)
+        dim = self.size * self.cell_size
+        self.canvas.config(width=dim, height=dim)
+        self.new_game()
+
     def draw_board(self, errors=()):
         self.canvas.delete("all")
+        font_size = int(self.cell_size * 0.6)
         for r in range(self.size):
             for c in range(self.size):
                 x0, y0 = c * self.cell_size, r * self.cell_size
@@ -45,7 +60,7 @@ class NQueensGUI:
                 if self.game.board[r][c]:
                     text_color = "red" if (r, c) in errors else ("blue" if (r, c) in self.game.fixed_queens else "black")
                     self.canvas.create_text(x0 + self.cell_size // 2, y0 + self.cell_size // 2,
-                                            text="♛", font=("Arial", 36), fill=text_color)
+                                            text="♛", font=("Arial", font_size), fill=text_color)
 
     def on_click(self, event):
         r, c = event.y // self.cell_size, event.x // self.cell_size
@@ -54,7 +69,7 @@ class NQueensGUI:
             self.draw_board()
 
     def new_game(self):
-        self.game.generate_puzzle()
+        self.game.generate_puzzle(self.num_fixed)
         self.draw_board()
 
     def solve_game(self):
