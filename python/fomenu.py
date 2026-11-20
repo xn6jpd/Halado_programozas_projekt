@@ -4,6 +4,8 @@ import subprocess
 import sys
 import os
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 GAMES = [
     ("Nonogram", "nonogram_gui.py", "#9b59b6"),
     ("Lámpa oltogatós", "lampa_gui.py", "#f1c40f"),
@@ -12,10 +14,11 @@ GAMES = [
 ]
 
 def launch_game(script):
-    if not os.path.exists(script):
-        messagebox.showerror("Hiba", f"A '{script}' fájl nem található!")
+    path = os.path.join(BASE_DIR, script)
+    if not os.path.exists(path):
+        messagebox.showerror("Hiba", f"Nem található:\n{path}")
         return
-    subprocess.Popen([sys.executable, script])
+    subprocess.Popen([sys.executable, path], cwd=BASE_DIR)
 
 root = tk.Tk()
 root.title("Játék Központ")
