@@ -1,8 +1,8 @@
 import random
 
 class Kakuro:
-    def __init__(self):
-        self.size = 5
+    def __init__(self, size=5):
+        self.size = size
         self.board = [[0] * self.size for _ in range(self.size)]
         self.row_clues = [0] * self.size
         self.col_clues = [0] * self.size
