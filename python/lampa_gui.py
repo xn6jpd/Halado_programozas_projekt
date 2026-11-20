@@ -12,9 +12,18 @@ class LampaGUI:
         self.create_widgets()
         self.new_game()
 
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            "Kapcsold le az összes lámpát (legyen minden mező sötétszürke)!\n\n"
+            "Ha rákattintasz egy mezőre, az megváltoztatja a saját és a 4 közvetlen "
+            "szomszédjának (fel, le, balra, jobbra) állapotát.")
+
     def create_widgets(self):
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
         grid = tk.Frame(self.root, bd=3, relief="solid", bg="black")
-        grid.pack(pady=10, padx=10)
+        grid.pack(pady=(45, 10), padx=10)
 
         for r in range(self.game.size):
             for c in range(self.game.size):
