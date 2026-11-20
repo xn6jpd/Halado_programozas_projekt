@@ -1,8 +1,8 @@
 import random
 
 class Nonogram:
-    def __init__(self):
-        self.size = 5
+    def __init__(self, size=5):
+        self.size = size
         self.row_clues = []
         self.col_clues = []
         self.solution_board = []
