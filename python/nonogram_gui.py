@@ -2,17 +2,38 @@ import tkinter as tk
 from tkinter import messagebox
 from nonogram_logic import Nonogram
 
+# (méret, cella méret, fejléc méret, betűméret)
+LEVELS = {
+    "Könnyű (5x5)": (5, 50, 100, 12),
+    "Közepes (10x10)": (10, 35, 120, 9),
+    "Nehéz (15x15)": (15, 25, 150, 9),
+}
+
 class NonogramGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Nonogram")
-        self.game = Nonogram()
-        self.size = self.game.size
-        self.cell_size = 50
-        self.header_size = 100
+        self.level_var = tk.StringVar(value="Könnyű (5x5)")
 
-        self.create_widgets()
-        self.new_game()
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
+        top = tk.Frame(self.root)
+        top.pack(pady=(10, 0))
+        tk.Label(top, text="Nehézség:", font=("Arial", 12)).pack(side=tk.LEFT)
+        tk.OptionMenu(top, self.level_var, *LEVELS, command=self.change_level).pack(side=tk.LEFT, padx=5)
+
+        self.canvas = tk.Canvas(self.root, bg="white")
+        self.canvas.pack(pady=10, padx=10)
+        self.canvas.bind("<Button-1>", self.on_click)
+
+        btns = tk.Frame(self.root)
+        btns.pack(pady=5)
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=12, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+
+        self.change_level(self.level_var.get())
 
     def show_help(self):
         messagebox.showinfo("Játékszabályok",
@@ -23,20 +44,12 @@ class NonogramGUI:
             "- 2. klikk: Szürke mező (biztosan üres)\n"
             "- 3. klikk: Visszaállítás üresre")
 
-    def create_widgets(self):
-        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
-                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
-
+    def change_level(self, level):
+        self.size, self.cell_size, self.header_size, self.font_size = LEVELS[level]
+        self.game = Nonogram(self.size)
         dim = self.header_size + self.size * self.cell_size
-        self.canvas = tk.Canvas(self.root, width=dim, height=dim, bg="white")
-        self.canvas.pack(pady=(45, 10), padx=10)
-        self.canvas.bind("<Button-1>", self.on_click)
-
-        btns = tk.Frame(self.root)
-        btns.pack(pady=5)
-        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=12, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+        self.canvas.config(width=dim, height=dim)
+        self.new_game()
 
     def draw_grid(self):
         self.canvas.delete("all")
@@ -46,13 +59,13 @@ class NonogramGUI:
             x = self.header_size + c * self.cell_size + self.cell_size // 2
             text = "\n".join(map(str, self.game.col_clues[c]))
             self.canvas.create_text(x, self.header_size - 5, text=text, anchor="s",
-                                    font=("Arial", 12, "bold"), fill=self.col_colors[c])
+                                    font=("Arial", self.font_size, "bold"), fill=self.col_colors[c])
 
         for r in range(self.size):
             y = self.header_size + r * self.cell_size + self.cell_size // 2
             text = " ".join(map(str, self.game.row_clues[r]))
             self.canvas.create_text(self.header_size - 5, y, text=text, anchor="e",
-                                    font=("Arial", 12, "bold"), fill=self.row_colors[r])
+                                    font=("Arial", self.font_size, "bold"), fill=self.row_colors[r])
 
         for r in range(self.size):
             for c in range(self.size):
