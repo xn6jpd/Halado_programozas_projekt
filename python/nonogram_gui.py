@@ -1,0 +1,90 @@
+import tkinter as tk
+from tkinter import messagebox
+from nonogram_logic import Nonogram
+
+class NonogramGUI:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Nonogram")
+        self.game = Nonogram()
+        self.size = self.game.size
+        self.cell_size = 50
+        self.header_size = 100
+
+        self.create_widgets()
+        self.new_game()
+
+    def create_widgets(self):
+        dim = self.header_size + self.size * self.cell_size
+        self.canvas = tk.Canvas(self.root, width=dim, height=dim, bg="white")
+        self.canvas.pack(pady=10, padx=10)
+        self.canvas.bind("<Button-1>", self.on_click)
+
+        btns = tk.Frame(self.root)
+        btns.pack(pady=5)
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=12, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+
+    def draw_grid(self):
+        self.canvas.delete("all")
+        colors = ("white", "black", "#cccccc")
+
+        for c in range(self.size):
+            x = self.header_size + c * self.cell_size + self.cell_size // 2
+            text = "\n".join(map(str, self.game.col_clues[c]))
+            self.canvas.create_text(x, self.header_size - 5, text=text, anchor="s",
+                                    font=("Arial", 12, "bold"), fill=self.col_colors[c])
+
+        for r in range(self.size):
+            y = self.header_size + r * self.cell_size + self.cell_size // 2
+            text = " ".join(map(str, self.game.row_clues[r]))
+            self.canvas.create_text(self.header_size - 5, y, text=text, anchor="e",
+                                    font=("Arial", 12, "bold"), fill=self.row_colors[r])
+
+        for r in range(self.size):
+            for c in range(self.size):
+                x0 = self.header_size + c * self.cell_size
+                y0 = self.header_size + r * self.cell_size
+                self.canvas.create_rectangle(x0, y0, x0 + self.cell_size, y0 + self.cell_size,
+                                             fill=colors[self.user_grid[r][c]], outline="black")
+
+    def on_click(self, event):
+        c = (event.x - self.header_size) // self.cell_size
+        r = (event.y - self.header_size) // self.cell_size
+        if 0 <= r < self.size and 0 <= c < self.size:
+            self.user_grid[r][c] = (self.user_grid[r][c] + 1) % 3
+            self.row_colors = ["black"] * self.size
+            self.col_colors = ["black"] * self.size
+            self.draw_grid()
+
+    def new_game(self):
+        self.game.generate_puzzle()
+        self.user_grid = [[0] * self.size for _ in range(self.size)]
+        self.row_colors = ["black"] * self.size
+        self.col_colors = ["black"] * self.size
+        self.draw_grid()
+
+    def solve_game(self):
+        self.user_grid = self.game.solve()
+        self.row_colors = ["green"] * self.size
+        self.col_colors = ["green"] * self.size
+        self.draw_grid()
+
+    def check_solution(self):
+        test = [[1 if v == 1 else 0 for v in row] for row in self.user_grid]
+        self.row_colors = ["green" if self.game._get_clues(test[r]) == self.game.row_clues[r] else "red"
+                           for r in range(self.size)]
+        self.col_colors = ["green" if self.game._get_clues([test[r][c] for r in range(self.size)]) == self.game.col_clues[c] else "red"
+                           for c in range(self.size)]
+        self.draw_grid()
+
+        if "red" not in self.row_colors and "red" not in self.col_colors:
+            messagebox.showinfo("Gratulálok", "Tökéletes megoldás!")
+        else:
+            messagebox.showwarning("Hiba", "A pirossal jelölt sorokban vagy oszlopokban hiba van!")
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    NonogramGUI(root)
+    root.mainloop()
