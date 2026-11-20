@@ -22,14 +22,16 @@ def launch_game(script):
 
 root = tk.Tk()
 root.title("Játék Központ")
-root.geometry("400x600")
 root.configure(bg="#2c3e50")
 
-tk.Label(root, text="Logikai Játékgyűjtemény", font=("Arial", 20, "bold"),
-         bg="#2c3e50", fg="white").pack(pady=30)
+frame = tk.Frame(root, bg="#2c3e50")
+frame.pack(padx=40, pady=25)
+
+tk.Label(frame, text="Logikai Játékgyűjtemény", font=("Arial", 20, "bold"),
+         bg="#2c3e50", fg="white").pack(pady=(0, 20))
 
 for name, script, color in GAMES:
-    tk.Button(root, text=name, font=("Arial", 14, "bold"), bg=color, fg="white",
-              cursor="hand2", command=lambda s=script: launch_game(s)).pack(pady=10, fill="x", padx=50, ipady=5)
+    tk.Button(frame, text=name, font=("Arial", 14, "bold"), bg=color, fg="white",
+              cursor="hand2", command=lambda s=script: launch_game(s)).pack(pady=6, fill="x", ipady=5)
 
 root.mainloop()
