@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import messagebox
 from lampa_logic import Lampa
 
-# (méret, keverési kattintások, gomb szélesség, gomb magasság)
 LEVELS = {
     "Könnyű (3x3)": (3, 5, 8, 4),
     "Közepes (5x5)": (5, 15, 6, 3),
@@ -55,6 +54,7 @@ class LampaGUI:
                 btn.grid(row=r, column=c, padx=2, pady=2)
                 self.buttons[(r, c)] = btn
         self.new_game()
+        self.root.geometry("")
 
     def draw_board(self, hints=()):
         for r in range(self.game.size):
