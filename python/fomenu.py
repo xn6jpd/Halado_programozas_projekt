@@ -5,12 +5,9 @@ import sys
 import os
 
 GAMES = [
-    ("Sudoku", "sudoku_gui.py", "#3498db"),
-    ("Labirintus", "labirintus_gui.py", "#2ecc71"),
     ("Nonogram", "nonogram_gui.py", "#9b59b6"),
     ("Lámpa oltogatós", "lampa_gui.py", "#f1c40f"),
     ("8-Királynő", "nqueens_gui.py", "#e67e22"),
-    ("Aknakereső", "aknakereso_gui.py", "#e74c3c"),
     ("Kakuro", "kakuro_gui.py", "#8e44ad"),
 ]
 
