@@ -1,8 +1,8 @@
 import random
 
 class NQueens:
-    def __init__(self):
-        self.size = 8
+    def __init__(self, size=8):
+        self.size = size
         self.board = [[0] * self.size for _ in range(self.size)]
         self.fixed_queens = []
 
@@ -35,7 +35,7 @@ class NQueens:
             return True
         return False
 
-    def generate_puzzle(self):
+    def generate_puzzle(self, num_fixed=2):
         self.board = [[0] * self.size for _ in range(self.size)]
         self.fixed_queens = []
 
@@ -43,7 +43,7 @@ class NQueens:
         self._solve(self.board, 1)
 
         new_board = [[0] * self.size for _ in range(self.size)]
-        for c in random.sample(range(self.size), 2):
+        for c in random.sample(range(self.size), num_fixed):
             for r in range(self.size):
                 if self.board[r][c]:
                     new_board[r][c] = 1
