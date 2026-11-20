@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import messagebox
 from nqueens_logic import NQueens
 
-# (méret, cella méret, fix királynők száma)
 LEVELS = {
     "Könnyű (6x6)": (6, 70, 2),
     "Közepes (8x8)": (8, 60, 3),
@@ -41,12 +40,13 @@ class NQueensGUI:
             "- Nem lehet két királynő egy sorban, oszlopban vagy átlóban.\n"
             "- A kék királynők fixek, az üres mezőkre kattintva tehetsz le újakat.")
 
-    def change_level(self, level):
+   def change_level(self, level):
         self.size, self.cell_size, self.num_fixed = LEVELS[level]
         self.game = NQueens(self.size)
         dim = self.size * self.cell_size
         self.canvas.config(width=dim, height=dim)
         self.new_game()
+        self.root.geometry("")
 
     def draw_board(self, errors=()):
         self.canvas.delete("all")
