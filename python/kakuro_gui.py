@@ -41,10 +41,11 @@ class KakuroGUI:
             "1. A számok összege egyezzen meg a sor/oszlop elején lévő számmal.\n"
             "2. Egy soron vagy oszlopon belül nem ismétlődhetnek a számok!")
 
-    def change_level(self, level):
+   def change_level(self, level):
         self.game = Kakuro(LEVELS[level])
         self.build_grid()
         self.new_game()
+        self.root.geometry("")
 
     def build_grid(self):
         for w in self.board_container.winfo_children():
