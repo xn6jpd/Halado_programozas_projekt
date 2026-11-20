@@ -14,10 +14,22 @@ class NonogramGUI:
         self.create_widgets()
         self.new_game()
 
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            "Fejtsd meg a rejtett képet!\n\n"
+            "A számok jelzik, hogy az adott sorban/oszlopban hány egybefüggő fekete blokk van.\n\n"
+            "Irányítás:\n"
+            "- 1. klikk: Fekete mező\n"
+            "- 2. klikk: Szürke mező (biztosan üres)\n"
+            "- 3. klikk: Visszaállítás üresre")
+
     def create_widgets(self):
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
         dim = self.header_size + self.size * self.cell_size
         self.canvas = tk.Canvas(self.root, width=dim, height=dim, bg="white")
-        self.canvas.pack(pady=10, padx=10)
+        self.canvas.pack(pady=(45, 10), padx=10)
         self.canvas.bind("<Button-1>", self.on_click)
 
         btns = tk.Frame(self.root)
