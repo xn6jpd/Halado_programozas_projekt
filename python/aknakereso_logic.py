@@ -48,6 +48,15 @@ class Aknakereso:
     def is_won(self):
         return all(self.state[r][c] == 'R' for r in range(self.rows) for c in range(self.cols) if self.board[r][c] != -1)
 
+    def hint(self):
+        safe = [(r, c) for r in range(self.rows) for c in range(self.cols)
+                if self.state[r][c] == 'H' and self.board[r][c] != -1]
+        if not safe:
+            return None
+        r, c = random.choice(safe)
+        self.reveal(r, c)
+        return (r, c)
+
     def solve_step(self):
         changed = False
         for r in range(self.rows):
