@@ -27,10 +27,11 @@ class NQueensGUI:
         self.canvas.bind("<Button-1>", self.on_click)
 
         btns = tk.Frame(self.root)
-        btns.pack(pady=5)
-        tk.Button(btns, text="Új Feladvány", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=12, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+        btns.pack(pady=(0, 10))
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=10, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Segítség", command=self.give_hint, width=10, bg="#f39c12", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=10, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Megoldás", command=self.solve_game, width=10, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=4)
 
         self.change_level(self.level_var.get())
 
@@ -40,7 +41,7 @@ class NQueensGUI:
             "- Nem lehet két királynő egy sorban, oszlopban vagy átlóban.\n"
             "- A kék királynők fixek, az üres mezőkre kattintva tehetsz le újakat.")
 
-   def change_level(self, level):
+    def change_level(self, level):
         self.size, self.cell_size, self.num_fixed = LEVELS[level]
         self.game = NQueens(self.size)
         dim = self.size * self.cell_size
@@ -71,6 +72,15 @@ class NQueensGUI:
     def new_game(self):
         self.game.generate_puzzle(self.num_fixed)
         self.draw_board()
+
+    def give_hint(self):
+        res = self.game.hint()
+        if res is None:
+            messagebox.showwarning("Segítség", "A jelenlegi elrendezésből nem oldható meg! Vegyél le bábukat!")
+        elif res is False:
+            messagebox.showinfo("Segítség", "Már minden királynő a helyén van!")
+        else:
+            self.draw_board()
 
     def solve_game(self):
         if self.game.solve():
