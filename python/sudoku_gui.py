@@ -2,12 +2,15 @@ import tkinter as tk
 from tkinter import messagebox
 from sudoku_logic import Sudoku
 
+LEVELS = {"Könnyű": 30, "Közepes": 45, "Nehéz": 55}
+
 class SudokuGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Sudoku")
         self.game = Sudoku()
         self.cells = {}
+        self.level_var = tk.StringVar(value="Közepes")
         self.vcmd = (self.root.register(self.validate_input), '%P')
 
         self.create_widgets()
@@ -16,7 +19,22 @@ class SudokuGUI:
     def validate_input(self, P):
         return P == "" or (len(P) == 1 and P.isdigit() and P != "0")
 
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            "Töltsd ki a rácsot 1-től 9-ig számokkal!\n\n"
+            "- Minden sorban csak egyszer szerepelhet egy szám.\n"
+            "- Minden oszlopban csak egyszer szerepelhet egy szám.\n"
+            "- Minden 3x3-as blokkban csak egyszer szerepelhet egy szám.")
+
     def create_widgets(self):
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
+        top = tk.Frame(self.root)
+        top.pack(pady=(10, 0))
+        tk.Label(top, text="Nehézség:", font=("Arial", 12)).pack(side=tk.LEFT)
+        tk.OptionMenu(top, self.level_var, *LEVELS, command=lambda _: self.new_game()).pack(side=tk.LEFT, padx=5)
+
         grid = tk.Frame(self.root, bd=3, bg="black")
         grid.pack(pady=10, padx=10)
 
@@ -48,8 +66,9 @@ class SudokuGUI:
                 entry.config(fg="blue")
 
     def new_game(self):
-        self.game.generate_puzzle()
+        self.game.generate_puzzle(LEVELS[self.level_var.get()])
         self.draw_board()
+        self.root.geometry("")
 
     def solve_game(self):
         for r in range(9):
