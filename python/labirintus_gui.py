@@ -27,8 +27,9 @@ class LabirintusGUI:
 
         btns = tk.Frame(self.root)
         btns.pack(pady=(0, 10))
-        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=10, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Segítség", command=self.give_hint, width=10, bg="#f39c12", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Megoldás", command=self.solve_game, width=10, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=4)
 
         for key, d in (("<Up>", (-1, 0)), ("<Down>", (1, 0)), ("<Left>", (0, -1)), ("<Right>", (0, 1))):
             self.root.bind(key, lambda e, dr=d[0], dc=d[1]: self.move_player(dr, dc))
@@ -81,8 +82,16 @@ class LabirintusGUI:
             if tuple(self.player_pos) == self.game.end:
                 messagebox.showinfo("Gratulálok!", "Sikeresen kijutottál a labirintusból!")
 
+    def give_hint(self):
+        path = self.game.solve(tuple(self.player_pos))
+        if len(path) > 1:
+            self.player_pos = list(path[1])
+            self.draw_labirintus([path[1]])
+            if tuple(self.player_pos) == self.game.end:
+                messagebox.showinfo("Gratulálok!", "Sikeresen kijutottál a labirintusból!")
+
     def solve_game(self):
-        path = self.game.solve()
+        path = self.game.solve(tuple(self.player_pos))
         if path:
             self.draw_labirintus(path)
         else:
