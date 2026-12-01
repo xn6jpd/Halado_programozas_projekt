@@ -25,9 +25,10 @@ class Labirintus:
         dfs(*self.start)
         self.grid[self.end[0]][self.end[1]] = 0
 
-    def solve(self):
-        queue = [(self.start, [self.start])]
-        visited = {self.start}
+    def solve(self, start=None):
+        origin = self.start if start is None else start
+        queue = [(origin, [origin])]
+        visited = {origin}
         while queue:
             (r, c), path = queue.pop(0)
             if (r, c) == self.end:
