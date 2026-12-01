@@ -1,3 +1,4 @@
+import random
 import tkinter as tk
 from tkinter import messagebox
 from kakuro_logic import Kakuro
@@ -9,7 +10,6 @@ class KakuroGUI:
         self.root = root
         self.root.title("Kakuro")
         self.level_var = tk.StringVar(value="Könnyű (4x4)")
-        self.game = Kakuro(LEVELS[self.level_var.get()])
         self.vcmd = (self.root.register(self.validate_input), '%P')
 
         tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
@@ -24,13 +24,13 @@ class KakuroGUI:
         self.board_container.pack(pady=10, padx=20)
 
         btns = tk.Frame(self.root)
-        btns.pack(pady=10)
-        tk.Button(btns, text="Új Feladvány", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=12, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+        btns.pack(pady=(0, 10))
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=10, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Segítség", command=self.give_hint, width=10, bg="#f39c12", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=10, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Megoldás", command=self.solve_game, width=10, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=4)
 
-        self.build_grid()
-        self.new_game()
+        self.change_level(self.level_var.get())
 
     def validate_input(self, P):
         return P == "" or (len(P) == 1 and P.isdigit() and P != "0")
@@ -41,13 +41,8 @@ class KakuroGUI:
             "1. A számok összege egyezzen meg a sor/oszlop elején lévő számmal.\n"
             "2. Egy soron vagy oszlopon belül nem ismétlődhetnek a számok!")
 
-   def change_level(self, level):
+    def change_level(self, level):
         self.game = Kakuro(LEVELS[level])
-        self.build_grid()
-        self.new_game()
-        self.root.geometry("")
-
-    def build_grid(self):
         for w in self.board_container.winfo_children():
             w.destroy()
         self.cells, self.row_labels, self.col_labels = {}, {}, {}
@@ -73,6 +68,9 @@ class KakuroGUI:
                     entry.grid(row=r, column=c, padx=1, pady=1, ipady=5)
                     self.cells[(r, c)] = entry
 
+        self.new_game()
+        self.root.geometry("")
+
     def new_game(self):
         self.game.generate_puzzle()
         for entry in self.cells.values():
@@ -82,6 +80,17 @@ class KakuroGUI:
             self.col_labels[c].config(text=f"{self.game.col_clues[c]}\n▼", fg="white")
         for r in range(1, self.game.size):
             self.row_labels[r].config(text=f"{self.game.row_clues[r]} ►", fg="white")
+
+    def give_hint(self):
+        candidates = [(r, c) for (r, c), entry in self.cells.items()
+                      if entry.get() != str(self.game.solution_board[r][c])]
+        if not candidates:
+            messagebox.showinfo("Segítség", "Minden mező helyesen ki van töltve!")
+            return
+        r, c = random.choice(candidates)
+        self.cells[(r, c)].delete(0, tk.END)
+        self.cells[(r, c)].insert(0, str(self.game.solution_board[r][c]))
+        self.cells[(r, c)].config(fg="#27ae60")
 
     def solve_game(self):
         if self.game.solve():
