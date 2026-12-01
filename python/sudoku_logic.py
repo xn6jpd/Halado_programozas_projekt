@@ -3,6 +3,7 @@ import random
 class Sudoku:
     def __init__(self):
         self.board = [[0] * 9 for _ in range(9)]
+        self.solution_board = []
         self.fixed_cells = []
 
     def is_safe(self, board, row, col, num):
@@ -29,6 +30,7 @@ class Sudoku:
         self.board = [[0] * 9 for _ in range(9)]
         self.board[0] = random.sample(range(1, 10), 9)
         self.solve(self.board)
+        self.solution_board = [row[:] for row in self.board]
 
         for r, c in random.sample([(r, c) for r in range(9) for c in range(9)], remove_count):
             self.board[r][c] = 0
