@@ -2,26 +2,54 @@ import tkinter as tk
 from tkinter import messagebox
 from labirintus_logic import Labirintus
 
+LEVELS = {
+    "Könnyű (11x11)": (11, 40),
+    "Közepes (15x15)": (15, 30),
+    "Nehéz (31x31)": (31, 18),
+}
+
 class LabirintusGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Labirintus")
-        self.game = Labirintus()
-        self.cell_size = 30
+        self.level_var = tk.StringVar(value="Közepes (15x15)")
 
-        dim = self.game.size * self.cell_size
-        self.canvas = tk.Canvas(self.root, width=dim, height=dim, bg="white")
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
+        top = tk.Frame(self.root)
+        top.pack(pady=(10, 0))
+        tk.Label(top, text="Nehézség:", font=("Arial", 12)).pack(side=tk.LEFT)
+        tk.OptionMenu(top, self.level_var, *LEVELS, command=self.change_level).pack(side=tk.LEFT, padx=5)
+
+        self.canvas = tk.Canvas(self.root, bg="white")
         self.canvas.pack(pady=10, padx=10)
 
         btns = tk.Frame(self.root)
         btns.pack(pady=(0, 10))
-        tk.Button(btns, text="Új Labirintus", command=self.new_game, width=15, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Útvonal mutatása", command=self.solve_game, width=15, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
 
         for key, d in (("<Up>", (-1, 0)), ("<Down>", (1, 0)), ("<Left>", (0, -1)), ("<Right>", (0, 1))):
             self.root.bind(key, lambda e, dr=d[0], dc=d[1]: self.move_player(dr, dc))
 
+        self.change_level(self.level_var.get())
+
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            "Juss el a Start mezőtől a Cél mezőig!\n\n"
+            "- Zöld négyzet: Te vagy\n"
+            "- Piros négyzet: A Cél\n"
+            "- Fekete: Falak\n\n"
+            "Irányítás: Használd a billentyűzet NYÍL gombjait!")
+
+    def change_level(self, level):
+        size, self.cell_size = LEVELS[level]
+        self.game = Labirintus(size)
+        dim = self.game.size * self.cell_size
+        self.canvas.config(width=dim, height=dim)
         self.new_game()
+        self.root.geometry("")
 
     def new_game(self):
         self.game.generate_puzzle()
