@@ -1,10 +1,10 @@
 import random
 
 class Aknakereso:
-    def __init__(self):
-        self.rows = 10
-        self.cols = 10
-        self.num_mines = 12
+    def __init__(self, rows=10, cols=10, num_mines=15):
+        self.rows = rows
+        self.cols = cols
+        self.num_mines = num_mines
         self.board = [[0] * self.cols for _ in range(self.rows)]
         self.state = [['H'] * self.cols for _ in range(self.rows)]
         self.is_generated = False
