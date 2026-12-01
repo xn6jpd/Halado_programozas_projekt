@@ -28,8 +28,9 @@ class AknakeresoGUI:
 
         btns = tk.Frame(self.root)
         btns.pack(pady=(0, 10))
-        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Megoldás", command=self.auto_solve, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=10, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Segítség", command=self.give_hint, width=10, bg="#f39c12", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Megoldás", command=self.auto_solve, width=10, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=4)
 
         self.change_level(self.level_var.get())
 
@@ -87,6 +88,15 @@ class AknakeresoGUI:
         if not self.game.game_over and self.game.state[r][c] != 'R':
             self.game.toggle_flag(r, c)
             self.update_gui()
+
+    def give_hint(self):
+        if self.game.game_over or self.game.is_won():
+            return
+        if not self.game.is_generated:
+            self.game.generate_puzzle(self.game.rows // 2, self.game.cols // 2)
+        if self.game.hint():
+            self.update_gui()
+            self.check_game_state()
 
     def auto_solve(self):
         if not self.game.is_generated:
