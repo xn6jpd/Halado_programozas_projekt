@@ -1,3 +1,4 @@
+import random
 import tkinter as tk
 from tkinter import messagebox
 from sudoku_logic import Sudoku
@@ -49,9 +50,10 @@ class SudokuGUI:
 
         btns = tk.Frame(self.root)
         btns.pack(pady=(0, 10))
-        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=12, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Megoldás", command=self.solve_game, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=10, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Segítség", command=self.give_hint, width=10, bg="#f39c12", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Ellenőrzés", command=self.check_solution, width=10, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Megoldás", command=self.solve_game, width=10, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=4)
 
     def draw_board(self):
         for (r, c), entry in self.cells.items():
@@ -69,6 +71,19 @@ class SudokuGUI:
         self.game.generate_puzzle(LEVELS[self.level_var.get()])
         self.draw_board()
         self.root.geometry("")
+
+    def give_hint(self):
+        candidates = [(r, c) for (r, c), entry in self.cells.items()
+                      if (r, c) not in self.game.fixed_cells and entry.get() != str(self.game.solution_board[r][c])]
+        if not candidates:
+            messagebox.showinfo("Segítség", "Minden mező helyesen ki van töltve!")
+            return
+        r, c = random.choice(candidates)
+        val = self.game.solution_board[r][c]
+        self.game.board[r][c] = val
+        self.cells[(r, c)].delete(0, tk.END)
+        self.cells[(r, c)].insert(0, str(val))
+        self.cells[(r, c)].config(fg="#27ae60", bg="white")
 
     def solve_game(self):
         for r in range(9):
