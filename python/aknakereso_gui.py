@@ -3,31 +3,62 @@ from tkinter import messagebox
 from aknakereso_logic import Aknakereso
 
 COLORS = ("black", "blue", "green", "red", "purple", "maroon", "turquoise", "black", "gray")
+LEVELS = {
+    "Könnyű (8x8)": (8, 8, 8),
+    "Közepes (10x10)": (10, 10, 15),
+    "Nehéz (12x12)": (12, 12, 25),
+}
 
 class AknakeresoGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Aknakereső")
-        self.game = Aknakereso()
+        self.level_var = tk.StringVar(value="Közepes (10x10)")
+
+        tk.Button(self.root, text="ℹ", font=("Arial", 14, "bold"), bg="#f39c12", fg="white",
+                  bd=0, cursor="hand2", command=self.show_help).place(x=10, y=10)
+
+        top = tk.Frame(self.root)
+        top.pack(pady=(10, 0))
+        tk.Label(top, text="Nehézség:", font=("Arial", 12)).pack(side=tk.LEFT)
+        tk.OptionMenu(top, self.level_var, *LEVELS, command=self.change_level).pack(side=tk.LEFT, padx=5)
+
+        self.board_container = tk.Frame(self.root)
+        self.board_container.pack(pady=10, padx=10)
+
+        btns = tk.Frame(self.root)
+        btns.pack(pady=(0, 10))
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
+        tk.Button(btns, text="Megoldás", command=self.auto_solve, width=12, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=5)
+
+        self.change_level(self.level_var.get())
+
+    def show_help(self):
+        messagebox.showinfo("Játékszabályok",
+            "Nyisd meg az összes biztonságos mezőt!\n\n"
+            "A számok azt mutatják, hány akna van a közvetlen szomszédságban (8 irányba).\n"
+            "- Bal klikk: Felfedés\n"
+            "- Jobb klikk: Zászló lerakása (akna jelölése)")
+
+    def change_level(self, level):
+        rows, cols, mines = LEVELS[level]
+        self.game = Aknakereso(rows, cols, mines)
+        for w in self.board_container.winfo_children():
+            w.destroy()
         self.buttons = {}
-        self.create_widgets()
 
-    def create_widgets(self):
-        grid = tk.Frame(self.root, bd=2, relief="sunken", bg="#bdc3c7")
-        grid.pack(pady=10, padx=10)
-
-        for r in range(self.game.rows):
-            for c in range(self.game.cols):
+        grid = tk.Frame(self.board_container, bd=2, relief="sunken", bg="#bdc3c7")
+        grid.pack()
+        for r in range(rows):
+            for c in range(cols):
                 btn = tk.Button(grid, width=2, height=1, font=("Arial", 12, "bold"), relief="raised")
                 btn.bind("<Button-1>", lambda e, row=r, col=c: self.on_left_click(row, col))
                 btn.bind("<Button-3>", lambda e, row=r, col=c: self.on_right_click(row, col))
                 btn.grid(row=r, column=c, padx=1, pady=1)
                 self.buttons[(r, c)] = btn
 
-        btns = tk.Frame(self.root)
-        btns.pack(pady=(0, 10))
-        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Logikai Megoldás", command=self.auto_solve, width=15, bg="#2196F3", fg="white").pack(side=tk.LEFT, padx=5)
+        self.update_gui()
+        self.root.geometry("")
 
     def update_gui(self):
         for (r, c), btn in self.buttons.items():
@@ -81,8 +112,7 @@ class AknakeresoGUI:
             messagebox.showinfo("Gratulálok!", "Sikeresen megtaláltad az összes aknát!")
 
     def new_game(self):
-        self.game = Aknakereso()
-        self.update_gui()
+        self.change_level(self.level_var.get())
 
 if __name__ == "__main__":
     root = tk.Tk()
