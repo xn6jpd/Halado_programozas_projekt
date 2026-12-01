@@ -35,6 +35,18 @@ class NQueens:
             return True
         return False
 
+    def hint(self):
+        temp = [row[:] for row in self.board]
+        if not self._solve(temp, 0):
+            return None
+        missing = [(r, c) for r in range(self.size) for c in range(self.size)
+                   if temp[r][c] == 1 and self.board[r][c] == 0]
+        if not missing:
+            return False
+        r, c = random.choice(missing)
+        self.board[r][c] = 1
+        return (r, c)
+
     def generate_puzzle(self, num_fixed=2):
         self.board = [[0] * self.size for _ in range(self.size)]
         self.fixed_queens = []
