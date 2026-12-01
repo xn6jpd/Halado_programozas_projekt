@@ -25,12 +25,12 @@ class Sudoku:
                     return False
         return True
 
-    def generate_puzzle(self):
+    def generate_puzzle(self, remove_count=45):
         self.board = [[0] * 9 for _ in range(9)]
         self.board[0] = random.sample(range(1, 10), 9)
         self.solve(self.board)
 
-        for r, c in random.sample([(r, c) for r in range(9) for c in range(9)], 45):
+        for r, c in random.sample([(r, c) for r in range(9) for c in range(9)], remove_count):
             self.board[r][c] = 0
 
         self.fixed_cells = [(r, c) for r in range(9) for c in range(9) if self.board[r][c]]
