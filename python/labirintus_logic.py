@@ -1,8 +1,8 @@
 import random
 
 class Labirintus:
-    def __init__(self):
-        self.size = 15
+    def __init__(self, size=15):
+        self.size = size if size % 2 == 1 else size + 1
         self.grid = [[1] * self.size for _ in range(self.size)]
         self.start = (1, 1)
         self.end = (self.size - 2, self.size - 2)
