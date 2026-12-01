@@ -1,10 +1,10 @@
 # Halado_programozas_projekt
 ## 🎮 Logikai Játékgyűjtemény
 Egy Pythonban írt, átfogó logikai játékgyűjtemény, amely 7 feladványt tartalmaz. A projekt egy közös grafikus főmenüből indítható, és minden játék egységes felépítéssel: 
--választható nehézségi szintekkel, 
--lépésenkénti segítség (Hint) funkcióval, 
--beépített megoldó algoritmussal (Solver), 
--valamint a tartalomhoz igazodó felülettel rendelkezik.
+* **választható nehézségi szintekkel, 
+* **lépésenkénti segítség (Hint) funkcióval, 
+* **beépített megoldó algoritmussal (Solver), 
+* **valamint a tartalomhoz igazodó felülettel rendelkezik.
 
 ## 🌟 Funkciók és Jellemzők
 * **Központi Főmenü:** Az összes játék egyetlen, letisztult indítóablakból (`fomenu.py`) érhető el, független folyamatként.
