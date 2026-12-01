@@ -1,6 +1,10 @@
 # Halado_programozas_projekt
 ## 🎮 Logikai Játékgyűjtemény
-Egy Pythonban írt, átfogó asztali logikai játékgyűjtemény, amely 7 klasszikus feladványt foglal magába. A projekt egy közös grafikus főmenüből vezérelhető, és minden játék egységes felépítéssel, választható nehézségi szintekkel, lépésenkénti segítség (Hint) funkcióval, beépített megoldó algoritmussal (Solver), valamint a tartalomhoz igazodó felülettel rendelkezik.
+Egy Pythonban írt, átfogó logikai játékgyűjtemény, amely 7 feladványt tartalmaz. A projekt egy közös grafikus főmenüből indítható, és minden játék egységes felépítéssel: 
+-választható nehézségi szintekkel, 
+-lépésenkénti segítség (Hint) funkcióval, 
+-beépített megoldó algoritmussal (Solver), 
+-valamint a tartalomhoz igazodó felülettel rendelkezik.
 
 ## 🌟 Funkciók és Jellemzők
 * **Központi Főmenü:** Az összes játék egyetlen, letisztult indítóablakból (`fomenu.py`) érhető el, független folyamatként.
@@ -18,10 +22,3 @@ Egy Pythonban írt, átfogó asztali logikai játékgyűjtemény, amely 7 klassz
 5. **Labirintus (Maze):** Mélységi kereséssel (DFS) generált útvesztő (11×11, 15×15, 31×31), amelyben a játékos a nyílbillentyűkkel mozoghat, a segítség egy lépéssel előrevisz, a megoldó pedig szélességi kereséssel (BFS) mutatja meg a legrövidebb utat.
 6. **Lámpa oltogatós (Lights Out):** Logikai lámpakapcsoló játék (3×3, 5×5, 7×7), garantáltan megoldható pályagenerálással, egy kattintást kiemelő segítséggel és Chase the Lights megoldóval.
 7. **N-Királynő (N-Queens):** Sakktábla-feladvány (6×6, 8×8, 10×10) fix kiinduló királynőkkel, ütközésellenőrzéssel, új királynőt elhelyező segítséggel és backtracking megoldóval.
-
-## 🛠️ Telepítés és Futtatás
-A projekt futtatásához mindössze Python 3 telepítése szükséges. A grafikus felület a Python beépített `tkinter` könyvtárát használja, így külső csomagok (`pip install`) telepítésére nincs szükség.
-
-```bash
-cd python
-python fomenu.py
