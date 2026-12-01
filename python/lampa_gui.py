@@ -26,9 +26,10 @@ class LampaGUI:
         self.board_container.pack(pady=10, padx=10)
 
         btns = tk.Frame(self.root)
-        btns.pack(pady=10)
-        tk.Button(btns, text="Új Játék", command=self.new_game, width=12, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=5)
-        tk.Button(btns, text="Megoldás", command=self.show_solution, width=12, bg="#e67e22", fg="white").pack(side=tk.LEFT, padx=5)
+        btns.pack(pady=(0, 10))
+        tk.Button(btns, text="Új Játék", command=self.new_game, width=10, bg="#4CAF50", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Segítség", command=self.give_hint, width=10, bg="#f39c12", fg="white").pack(side=tk.LEFT, padx=4)
+        tk.Button(btns, text="Megoldás", command=self.show_solution, width=10, bg="#f44336", fg="white").pack(side=tk.LEFT, padx=4)
 
         self.change_level(self.level_var.get())
 
@@ -53,6 +54,7 @@ class LampaGUI:
                                 command=lambda row=r, col=c: self.on_click(row, col))
                 btn.grid(row=r, column=c, padx=2, pady=2)
                 self.buttons[(r, c)] = btn
+
         self.new_game()
         self.root.geometry("")
 
@@ -71,6 +73,15 @@ class LampaGUI:
     def new_game(self):
         self.game.generate_puzzle(self.clicks)
         self.draw_board()
+
+    def give_hint(self):
+        clicks = self.game.solve()
+        if clicks:
+            self.draw_board(hints=[clicks[0]])
+        elif self.game.is_solved():
+            messagebox.showinfo("Segítség", "Már minden lámpa le van oltva!")
+        else:
+            messagebox.showerror("Hiba", "Nem található megoldás!")
 
     def show_solution(self):
         clicks = self.game.solve()
