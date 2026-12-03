@@ -1,3 +1,4 @@
 # A projekt kizárólag a Python 3 standard könyvtárait használja
 # (tkinter, random, itertools, subprocess, sys, os).
 # Külső csomag telepítése (pip install) nem szükséges.
+# VS Code fejlesztői környezet
